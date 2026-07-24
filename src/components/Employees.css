@@ -1,0 +1,164 @@
+.employees{
+    width:90%;
+    margin:40px auto;
+}
+
+.employees h2{
+    text-align:center;
+    color:#1E3A8A;
+    margin-bottom:30px;
+}
+
+/* Form Card */
+
+.employee-form-card{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    margin-bottom:35px;
+}
+
+.employee-form-card h3{
+    text-align:center;
+    color:#1E3A8A;
+    margin-bottom:25px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group label{
+    margin-bottom:8px;
+    font-weight:600;
+    color:#555;
+}
+
+.form-group input,
+.form-group select{
+
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    font-size:15px;
+    outline:none;
+    transition:.3s;
+
+}
+
+.form-group input:focus,
+.form-group select:focus{
+
+    border-color:#2563EB;
+    box-shadow:0 0 5px rgba(37,99,235,.25);
+
+}
+
+.submit-btn{
+
+    margin-top:30px;
+    background:#2563EB;
+    color:#fff;
+    border:none;
+    padding:14px 28px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    float:right;
+
+}
+
+.submit-btn:hover{
+
+    background:#1D4ED8;
+
+}
+
+/* Table */
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+th{
+
+    background:#2563EB;
+    color:white;
+    padding:15px;
+
+}
+
+td{
+
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+
+}
+
+.status-btn{
+
+    background:#F59E0B;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:5px;
+    margin-right:10px;
+    cursor:pointer;
+
+}
+
+.status-btn:hover{
+
+    background:#D97706;
+
+}
+
+.delete-btn{
+
+    background:#EF4444;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:5px;
+    cursor:pointer;
+
+}
+
+.delete-btn:hover{
+
+    background:#DC2626;
+
+}
+
+@media(max-width:768px){
+
+.form-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.submit-btn{
+
+width:100%;
+float:none;
+
+}
+
+}

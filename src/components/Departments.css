@@ -1,0 +1,30 @@
+.departments {
+  padding: 20px;
+}
+
+.departments h2 {
+  margin-bottom: 20px;
+  color: #1e3a8a;
+}
+
+.departments table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.departments th,
+.departments td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+.departments th {
+  background: #2563eb;
+  color: white;
+}
+
+.departments tr:nth-child(even) {
+  background: #f5f5f5;
+}

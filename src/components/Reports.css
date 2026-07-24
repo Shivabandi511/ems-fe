@@ -1,0 +1,32 @@
+.reports {
+  padding: 20px;
+}
+
+.reports h2 {
+  color: #1e3a8a;
+  margin-bottom: 20px;
+}
+
+.report-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+.card h3 {
+  color: #555;
+}
+
+.card p {
+  font-size: 30px;
+  color: #2563eb;
+  font-weight: bold;
+}
