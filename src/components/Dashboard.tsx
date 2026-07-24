@@ -2,63 +2,80 @@ import "./Dashboard.css";
 
 interface DashboardProps {
   employees: any[];
-  setEmployees: React.Dispatch<React.SetStateAction<any[]>>;
+  setPage: (page: string) => void;
 }
 
-const Dashboard = ({ employees }: DashboardProps) => {
+const Dashboard = ({ employees, setPage }: DashboardProps) => {
+  const activeEmployees = employees.filter(
+    (emp) => emp.status === "Active"
+  ).length;
+
   return (
     <div className="dashboard">
 
-      <div className="dashboard-header">
-        <h2>📊 Dashboard</h2>
+      {/* Welcome Section */}
+      <div className="welcome-section">
+        <div>
+          <h1>Welcome Back 👋</h1>
+          <p>Manage your employees and departments from one dashboard.</p>
+        </div>
 
-        <button className="add-btn">
+        <button
+          className="add-btn"
+          onClick={() => setPage("employees")}
+        >
           + Add Employee
         </button>
       </div>
 
-      {/* Summary Cards */}
-
+      {/* Dashboard Cards */}
       <div className="cards">
 
-        <div className="card">
+        <div className="card blue">
           <h3>Total Employees</h3>
           <h1>{employees.length}</h1>
         </div>
 
-        <div className="card">
+        <div className="card green">
           <h3>Active Employees</h3>
-          <h1>
-            {
-              employees.filter(
-                (emp) => emp.status === "Active"
-              ).length
-            }
-          </h1>
+          <h1>{activeEmployees}</h1>
         </div>
 
-        <div className="card">
+        <div className="card orange">
           <h3>Departments</h3>
           <h1>4</h1>
         </div>
 
-        <div className="card">
-          <h3>New Employees</h3>
-          <h1>{employees.length}</h1>
+        <div className="card purple">
+          <h3>Reports</h3>
+          <h1>12</h1>
         </div>
 
       </div>
 
-      {/* Recent Employees */}
+      {/* Quick Actions */}
+      <div className="quick-actions">
+        <button onClick={() => setPage("employees")}>
+          👥 Employees
+        </button>
 
-      <div className="table-container">
+        <button onClick={() => setPage("departments")}>
+          🏢 Departments
+        </button>
+
+        <button onClick={() => setPage("reports")}>
+          📊 Reports
+        </button>
+      </div>
+
+      {/* Recent Employees */}
+      <div className="table-card">
 
         <h2>Recent Employees</h2>
 
         <table>
 
           <thead>
-
             <tr>
               <th>ID</th>
               <th>Name</th>
@@ -66,7 +83,6 @@ const Dashboard = ({ employees }: DashboardProps) => {
               <th>Email</th>
               <th>Status</th>
             </tr>
-
           </thead>
 
           <tbody>
@@ -74,37 +90,30 @@ const Dashboard = ({ employees }: DashboardProps) => {
             {employees.length === 0 ? (
 
               <tr>
-                <td colSpan={5}>
-                  No Employees Available
-                </td>
+                <td colSpan={5}>No Employees Found</td>
               </tr>
 
             ) : (
 
-              employees.slice(0, 5).map((employee) => (
+              employees.slice(0, 5).map((emp) => (
 
-                <tr key={employee.id}>
-
-                  <td>{employee.id}</td>
-
-                  <td>{employee.name}</td>
-
-                  <td>{employee.department}</td>
-
-                  <td>{employee.email}</td>
+                <tr key={emp.id}>
+                  <td>{emp.id}</td>
+                  <td>{emp.name}</td>
+                  <td>{emp.department}</td>
+                  <td>{emp.email}</td>
 
                   <td>
                     <span
                       className={
-                        employee.status === "Active"
+                        emp.status === "Active"
                           ? "active"
                           : "inactive"
                       }
                     >
-                      {employee.status}
+                      {emp.status}
                     </span>
                   </td>
-
                 </tr>
 
               ))

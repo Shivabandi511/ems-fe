@@ -1,22 +1,29 @@
 import "./Sidebar.css";
 
-interface SidebarProps {
+interface Props {
   setPage: (page: string) => void;
 }
 
-function Sidebar({ setPage }: SidebarProps) {
+const Sidebar = ({ setPage }: Props) => {
   return (
-    <aside className="sidebar">
-      <h2 className="logo">EMS</h2>
+    <div className="sidebar">
+      <button onClick={() => setPage("dashboard")}>
+        🏠 Dashboard
+      </button>
 
-      <ul className="menu">
-        <li onClick={() => setPage("dashboard")}>🏠 Dashboard</li>
-        <li onClick={() => setPage("employees")}>👨‍💼 Employees</li>
-        <li onClick={() => setPage("departments")}>🏢 Departments</li>
-        <li onClick={() => setPage("reports")}>📊 Reports</li>
-      </ul>
-    </aside>
+      <button onClick={() => setPage("employees")}>
+        👥 Employees
+      </button>
+
+      <button onClick={() => setPage("departments")}>
+        🏢 Departments
+      </button>
+
+      <button onClick={() => setPage("reports")}>
+        📊 Reports
+      </button>
+    </div>
   );
-}
+};
 
 export default Sidebar;

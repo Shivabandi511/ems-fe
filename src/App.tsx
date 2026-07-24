@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./App.css";
 
 import Header from "./components/Header";
+import Sidebar from "./components/Sidebar";
 import Dashboard from "./components/Dashboard";
 import Employees from "./components/Employees";
 import Departments from "./components/Departments";
@@ -22,26 +23,30 @@ function App() {
 
   return (
     <div className="app">
-      <Header setPage={setPage} />
+      <Header />
 
-      <div className="main-content">
-        {page === "dashboard" && (
-          <Dashboard
-            employees={employees}
-            setPage={setPage}
-          />
-        )}
+      <div className="layout">
+        <Sidebar setPage={setPage} />
 
-        {page === "employees" && (
-          <Employees
-            employees={employees}
-            setEmployees={setEmployees}
-          />
-        )}
+        <div className="content">
+          {page === "dashboard" && (
+            <Dashboard
+              employees={employees}
+              setPage={setPage}
+            />
+          )}
 
-        {page === "departments" && <Departments />}
+          {page === "employees" && (
+            <Employees
+              employees={employees}
+              setEmployees={setEmployees}
+            />
+          )}
 
-        {page === "reports" && <Reports />}
+          {page === "departments" && <Departments />}
+
+          {page === "reports" && <Reports />}
+        </div>
       </div>
     </div>
   );
