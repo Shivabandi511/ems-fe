@@ -3,21 +3,73 @@ import "./Dashboard.css";
 interface DashboardProps {
   employees: any[];
   setPage: (page: string) => void;
+
+  search: string;
+  setSearch: React.Dispatch<React.SetStateAction<string>>;
+
+  departmentFilter: string;
+  setDepartmentFilter: React.Dispatch<React.SetStateAction<string>>;
+
+  statusFilter: string;
+  setStatusFilter: React.Dispatch<React.SetStateAction<string>>;
 }
 
-const Dashboard = ({ employees, setPage }: DashboardProps) => {
+const Dashboard = ({
+  employees,
+  setPage,
+  search,
+  setSearch,
+  departmentFilter,
+  setDepartmentFilter,
+  statusFilter,
+  setStatusFilter,
+}: DashboardProps) => {
+
   const activeEmployees = employees.filter(
     (emp) => emp.status === "Active"
   ).length;
 
+  const departmentCount = new Set(
+    employees.map((emp) => emp.department)
+  ).size;
+
+  const filteredEmployees = employees.filter((emp) => {
+
+    const keyword = search.toLowerCase();
+
+    const matchesSearch =
+      emp.name.toLowerCase().includes(keyword) ||
+      emp.id.toString().toLowerCase().includes(keyword);
+
+    const matchesDepartment =
+      departmentFilter === "" ||
+      emp.department === departmentFilter;
+
+    const matchesStatus =
+      statusFilter === "" ||
+      emp.status === statusFilter;
+
+    return (
+      matchesSearch &&
+      matchesDepartment &&
+      matchesStatus
+    );
+
+  });
+
   return (
     <div className="dashboard">
 
-      {/* Welcome Section */}
+      {/* Welcome */}
+
       <div className="welcome-section">
+
         <div>
-          <h1>Welcome Back 👋</h1>
-          <p>Manage your employees and departments from one dashboard.</p>
+          <h1>Welcome Back </h1>
+
+          <p>
+            Manage your employees and departments from one dashboard.
+          </p>
         </div>
 
         <button
@@ -26,9 +78,11 @@ const Dashboard = ({ employees, setPage }: DashboardProps) => {
         >
           + Add Employee
         </button>
+
       </div>
 
       {/* Dashboard Cards */}
+
       <div className="cards">
 
         <div className="card blue">
@@ -43,7 +97,7 @@ const Dashboard = ({ employees, setPage }: DashboardProps) => {
 
         <div className="card orange">
           <h3>Departments</h3>
-          <h1>4</h1>
+          <h1>{departmentCount}</h1>
         </div>
 
         <div className="card purple">
@@ -53,22 +107,49 @@ const Dashboard = ({ employees, setPage }: DashboardProps) => {
 
       </div>
 
-      {/* Quick Actions */}
-      <div className="quick-actions">
-        <button onClick={() => setPage("employees")}>
-          👥 Employees
-        </button>
+      {/* Search */}
 
-        <button onClick={() => setPage("departments")}>
-          🏢 Departments
-        </button>
+      <div className="search-filter">
 
-        <button onClick={() => setPage("reports")}>
-          📊 Reports
-        </button>
+        <input
+          type="text"
+          placeholder="🔍 Search by Employee ID or Name..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+        <select
+          value={departmentFilter}
+          onChange={(e) =>
+            setDepartmentFilter(e.target.value)
+          }
+        >
+          <option value="">All Departments</option>
+          <option value="IT">IT</option>
+          <option value="Non-IT">Non-IT</option>
+          <option value="Marketing">Marketing</option>
+          <option value="HR">HR</option>
+          <option value="Finance">Finance</option>
+          <option value="Sales">Sales</option>
+          <option value="Operations">Operations</option>
+          <option value="Support">Support</option>
+        </select>
+
+        <select
+          value={statusFilter}
+          onChange={(e) =>
+            setStatusFilter(e.target.value)
+          }
+        >
+          <option value="">All Employees</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+
       </div>
 
-      {/* Recent Employees */}
+      {/* Table */}
+
       <div className="table-card">
 
         <h2>Recent Employees</h2>
@@ -76,34 +157,51 @@ const Dashboard = ({ employees, setPage }: DashboardProps) => {
         <table>
 
           <thead>
+
             <tr>
+
               <th>ID</th>
+
               <th>Name</th>
+
               <th>Department</th>
+
               <th>Email</th>
+
               <th>Status</th>
+
             </tr>
+
           </thead>
 
           <tbody>
 
-            {employees.length === 0 ? (
+            {filteredEmployees.length === 0 ? (
 
               <tr>
-                <td colSpan={5}>No Employees Found</td>
+
+                <td colSpan={5}>
+                  No Employees Found
+                </td>
+
               </tr>
 
             ) : (
 
-              employees.slice(0, 5).map((emp) => (
+              filteredEmployees.slice(0, 5).map((emp) => (
 
                 <tr key={emp.id}>
+
                   <td>{emp.id}</td>
+
                   <td>{emp.name}</td>
+
                   <td>{emp.department}</td>
+
                   <td>{emp.email}</td>
 
                   <td>
+
                     <span
                       className={
                         emp.status === "Active"
@@ -113,7 +211,9 @@ const Dashboard = ({ employees, setPage }: DashboardProps) => {
                     >
                       {emp.status}
                     </span>
+
                   </td>
+
                 </tr>
 
               ))
@@ -128,6 +228,5 @@ const Dashboard = ({ employees, setPage }: DashboardProps) => {
 
     </div>
   );
-};
-
+}
 export default Dashboard;

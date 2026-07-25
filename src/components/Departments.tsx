@@ -36,7 +36,7 @@ const Departments = () => {
     <div className="departments">
 
       <div className="department-header">
-        <h2>🏢 Departments</h2>
+        <h2>Departments</h2>
 
         <button className="add-btn">
           + Add Department

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./Employees.css";
+import EmployeeForm from "./EmployeeForm";
 
 interface Props {
   employees: any[];
@@ -7,6 +8,8 @@ interface Props {
 }
 
 const Employees = ({ employees, setEmployees }: Props) => {
+  const [showForm, setShowForm] = useState(false);
+
   const [name, setName] = useState("");
   const [department, setDepartment] = useState("");
   const [designation, setDesignation] = useState("");
@@ -38,6 +41,8 @@ const Employees = ({ employees, setEmployees }: Props) => {
     setPhone("");
     setEmail("");
     setStatus("Active");
+
+    setShowForm(false);
   };
 
   const deleteEmployee = (id: number) => {
@@ -59,78 +64,122 @@ const Employees = ({ employees, setEmployees }: Props) => {
 
   return (
     <div className="employees">
-      <h2>Employees</h2>
 
-      <div className="employee-form-card">
-        <h3>Add New Employee</h3>
+      <div className="employee-header">
+        <h2>Employees</h2>
 
-        <div className="form-grid">
-          <div className="form-group">
-            <label>Employee Name</label>
-            <input
-              type="text"
-              placeholder="Enter employee name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Email</label>
-            <input
-              type="email"
-              placeholder="Enter email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Department</label>
-            <input
-              type="text"
-              placeholder="Department"
-              value={department}
-              onChange={(e) => setDepartment(e.target.value)}
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Designation</label>
-            <input
-              type="text"
-              placeholder="Software Engineer"
-              value={designation}
-              onChange={(e) => setDesignation(e.target.value)}
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Phone Number</label>
-            <input
-              type="tel"
-              placeholder="+91 9876543210"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Status</label>
-            <select
-              value={status}
-              onChange={(e) => setStatus(e.target.value)}
-            >
-              <option>Active</option>
-              <option>Inactive</option>
-            </select>
-          </div>
-        </div>
-
-        <button className="submit-btn" onClick={addEmployee}>
+        <button
+          className="add-btn"
+          onClick={() => setShowForm(true)}
+        >
           + Add Employee
         </button>
       </div>
+
+      {showForm && (
+        <div className="modal-overlay">
+
+          <div className="modal">
+
+            <div className="employee-form-card">
+
+              <h3>Add New Employee</h3>
+
+              <div className="form-grid">
+
+                <div className="form-group">
+                  <label>Employee Name</label>
+
+                  <input
+                    type="text"
+                    placeholder="Enter employee name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>Email</label>
+
+                  <input
+                    type="email"
+                    placeholder="Enter email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>Department</label>
+
+                  <input
+                    type="text"
+                    placeholder="Department"
+                    value={department}
+                    onChange={(e) => setDepartment(e.target.value)}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>Designation</label>
+
+                  <input
+                    type="text"
+                    placeholder="Software Engineer"
+                    value={designation}
+                    onChange={(e) => setDesignation(e.target.value)}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>Phone Number</label>
+
+                  <input
+                    type="tel"
+                    placeholder="+91 9876543210"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>Status</label>
+
+                  <select
+                    value={status}
+                    onChange={(e) => setStatus(e.target.value)}
+                  >
+                    <option>Active</option>
+                    <option>Inactive</option>
+                  </select>
+                </div>
+
+              </div>
+
+              <div className="button-group">
+
+                <button
+                  className="submit-btn"
+                  onClick={addEmployee}
+                >
+                  Save Employee
+                </button>
+
+                <button
+                  className="cancel-btn"
+                  onClick={() => setShowForm(false)}
+                >
+                  Cancel
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      )}
 
       <table>
         <thead>
@@ -174,6 +223,7 @@ const Employees = ({ employees, setEmployees }: Props) => {
                 </td>
 
                 <td>
+
                   <button
                     className="status-btn"
                     onClick={() => toggleStatus(emp.id)}
@@ -189,12 +239,14 @@ const Employees = ({ employees, setEmployees }: Props) => {
                   >
                     Delete
                   </button>
+
                 </td>
               </tr>
             ))
           )}
         </tbody>
       </table>
+
     </div>
   );
 };

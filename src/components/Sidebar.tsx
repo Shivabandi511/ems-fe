@@ -1,28 +1,47 @@
 import "./Sidebar.css";
 
-interface Props {
+interface SidebarProps {
   setPage: (page: string) => void;
+  activePage: string;
 }
 
-const Sidebar = ({ setPage }: Props) => {
+const Sidebar = ({ setPage, activePage }: SidebarProps) => {
   return (
-    <div className="sidebar">
-      <button onClick={() => setPage("dashboard")}>
-        🏠 Dashboard
+    <aside className="sidebar">
+
+      <div className="menu-title">
+        MAIN MENU
+      </div>
+
+      <button
+        className={activePage === "dashboard" ? "active" : ""}
+        onClick={() => setPage("dashboard")}
+      >
+        Dashboard
       </button>
 
-      <button onClick={() => setPage("employees")}>
-        👥 Employees
+      <button
+        className={activePage === "employees" ? "active" : ""}
+        onClick={() => setPage("employees")}
+      >
+        Employees
       </button>
 
-      <button onClick={() => setPage("departments")}>
-        🏢 Departments
+      <button
+        className={activePage === "departments" ? "active" : ""}
+        onClick={() => setPage("departments")}
+      >
+       Departments
       </button>
 
-      <button onClick={() => setPage("reports")}>
-        📊 Reports
+      <button
+        className={activePage === "reports" ? "active" : ""}
+        onClick={() => setPage("reports")}
+      >
+       Reports
       </button>
-    </div>
+
+    </aside>
   );
 };
 
