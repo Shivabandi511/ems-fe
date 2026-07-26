@@ -54,19 +54,15 @@ const Dashboard = ({
       matchesDepartment &&
       matchesStatus
     );
-
   });
 
   return (
     <div className="dashboard">
 
-      {/* Welcome */}
-
+      {/* Welcome Section */}
       <div className="welcome-section">
-
         <div>
-          <h1>Welcome Back </h1>
-
+          <h1>Welcome Back</h1>
           <p>
             Manage your employees and departments from one dashboard.
           </p>
@@ -78,37 +74,34 @@ const Dashboard = ({
         >
           + Add Employee
         </button>
-
       </div>
 
       {/* Dashboard Cards */}
-
       <div className="cards">
 
-        <div className="card blue">
+        <div className="card">
           <h3>Total Employees</h3>
           <h1>{employees.length}</h1>
         </div>
 
-        <div className="card green">
+        <div className="card">
           <h3>Active Employees</h3>
           <h1>{activeEmployees}</h1>
         </div>
 
-        <div className="card orange">
+        <div className="card">
           <h3>Departments</h3>
           <h1>{departmentCount}</h1>
         </div>
 
-        <div className="card purple">
+        <div className="card">
           <h3>Reports</h3>
           <h1>12</h1>
         </div>
 
       </div>
 
-      {/* Search */}
-
+      {/* Search & Filter */}
       <div className="search-filter">
 
         <input
@@ -120,9 +113,7 @@ const Dashboard = ({
 
         <select
           value={departmentFilter}
-          onChange={(e) =>
-            setDepartmentFilter(e.target.value)
-          }
+          onChange={(e) => setDepartmentFilter(e.target.value)}
         >
           <option value="">All Departments</option>
           <option value="IT">IT</option>
@@ -137,9 +128,7 @@ const Dashboard = ({
 
         <select
           value={statusFilter}
-          onChange={(e) =>
-            setStatusFilter(e.target.value)
-          }
+          onChange={(e) => setStatusFilter(e.target.value)}
         >
           <option value="">All Employees</option>
           <option value="Active">Active</option>
@@ -148,60 +137,35 @@ const Dashboard = ({
 
       </div>
 
-      {/* Table */}
-
+      {/* Recent Employees Table */}
       <div className="table-card">
 
         <h2>Recent Employees</h2>
 
         <table>
-
           <thead>
-
             <tr>
-
               <th>ID</th>
-
               <th>Name</th>
-
               <th>Department</th>
-
               <th>Email</th>
-
               <th>Status</th>
-
             </tr>
-
           </thead>
 
           <tbody>
-
             {filteredEmployees.length === 0 ? (
-
               <tr>
-
-                <td colSpan={5}>
-                  No Employees Found
-                </td>
-
+                <td colSpan={5}>No Employees Found</td>
               </tr>
-
             ) : (
-
               filteredEmployees.slice(0, 5).map((emp) => (
-
                 <tr key={emp.id}>
-
                   <td>{emp.id}</td>
-
                   <td>{emp.name}</td>
-
                   <td>{emp.department}</td>
-
                   <td>{emp.email}</td>
-
                   <td>
-
                     <span
                       className={
                         emp.status === "Active"
@@ -211,22 +175,17 @@ const Dashboard = ({
                     >
                       {emp.status}
                     </span>
-
                   </td>
-
                 </tr>
-
               ))
-
             )}
-
           </tbody>
-
         </table>
 
       </div>
 
     </div>
   );
-}
+};
+
 export default Dashboard;

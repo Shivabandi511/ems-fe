@@ -3,10 +3,10 @@ import "./App.css";
 
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
-import Dashboard from "./components/Dashboard";
-import Employees from "./components/Employees";
-import Departments from "./components/Departments";
-import Reports from "./components/Reports";
+import Dashboard from "./pages/Dashboard";
+import Employees from "./pages/Employees";
+import Departments from "./pages/Departments";
+import Reports from "./pages/Reports";
 
 function App() {
   const [page, setPage] = useState("dashboard");
