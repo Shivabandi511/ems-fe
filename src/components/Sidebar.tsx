@@ -1,48 +1,46 @@
+import { NavLink } from "react-router-dom";
+import {
+  LayoutDashboard,
+  Users,
+  CalendarDays,
+  Wallet,
+  Bell,
+} from "lucide-react";
 import "./Sidebar.css";
 
-interface SidebarProps {
-  setPage: (page: string) => void;
-  activePage: string;
-}
-
-const Sidebar = ({ setPage, activePage }: SidebarProps) => {
+function Sidebar() {
   return (
     <aside className="sidebar">
+      <h2 className="logo">EMS</h2>
 
-      <div className="menu-title">
-        MAIN MENU
-      </div>
+      <nav>
+        <NavLink to="/" className="nav-link">
+          <LayoutDashboard size={20} />
+          <span>Dashboard</span>
+        </NavLink>
 
-      <button
-        className={activePage === "dashboard" ? "active" : ""}
-        onClick={() => setPage("dashboard")}
-      >
-        Dashboard
-      </button>
+        <NavLink to="/employees" className="nav-link">
+          <Users size={20} />
+          <span>Employees</span>
+        </NavLink>
 
-      <button
-        className={activePage === "employees" ? "active" : ""}
-        onClick={() => setPage("employees")}
-      >
-        Employees
-      </button>
+        <NavLink to="/leave" className="nav-link">
+          <CalendarDays size={20} />
+          <span>Leave Management</span>
+        </NavLink>
 
-      <button
-        className={activePage === "departments" ? "active" : ""}
-        onClick={() => setPage("departments")}
-      >
-       Departments
-      </button>
+        <NavLink to="/payroll" className="nav-link">
+          <Wallet size={20} />
+          <span>Payroll</span>
+        </NavLink>
 
-      <button
-        className={activePage === "reports" ? "active" : ""}
-        onClick={() => setPage("reports")}
-      >
-       Reports
-      </button>
-
+        <NavLink to="/notifications" className="nav-link">
+          <Bell size={20} />
+          <span>Notifications</span>
+        </NavLink>
+      </nav>
     </aside>
   );
-};
+}
 
 export default Sidebar;

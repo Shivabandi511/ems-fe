@@ -1,0 +1,55 @@
+.employee-details{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.details-card{
+    width:500px;
+    background:#fff;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.profile-circle{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#111827;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:32px;
+    font-weight:bold;
+    margin:auto;
+}
+
+.details-card h2{
+    text-align:center;
+    margin:20px 0;
+}
+
+.detail-row{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid #eee;
+}
+
+.detail-row span{
+    font-weight:600;
+}
+
+.back-btn{
+    margin-top:25px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#111827;
+    color:#fff;
+    cursor:pointer;
+}

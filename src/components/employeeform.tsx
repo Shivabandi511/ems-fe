@@ -1,125 +1,129 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useEmployee } from "../context/EmployeeContext";
+import "./EmployeeForm.css";
 
-interface Props {
-  employees: any[];
-  setEmployees: React.Dispatch<React.SetStateAction<any[]>>;
-  onClose: () => void;
-}
-
-const EmployeeForm = ({ employees, setEmployees, onClose }: Props) => {
+const EmployeeForm = () => {
   const inputRef = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
+
+  const { employees, addEmployee } = useEmployee();
 
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [department, setDepartment] = useState("");
   const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState("Active");
+  const [status, setStatus] = useState<"Active" | "Inactive">("Active");
 
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  const addEmployee = () => {
-    if (!name || !department || !phone || !email) {
+  const handleSave = () => {
+    if (!name || !email || !department || !phone) {
       alert("Please fill all fields.");
       return;
     }
 
-    const employee = {
-      id: `EMP${1001 + employees.length}`,
+    addEmployee({
+      id: employees.length + 1,
       name,
+      email,
       department,
       phone,
-      email,
+      designation: "Employee",
       status,
-    };
+    });
 
-    setEmployees([...employees, employee]);
+    alert("Employee added successfully!");
 
-    setName("");
-    setDepartment("");
-    setPhone("");
-    setEmail("");
-    setStatus("Active");
-    onClose();
+    navigate("/employees");
   };
 
   return (
-    <div className="modal-overlay">
-      <div className="modal">
-        <div className="employee-form-card">
-          <h3>Add New Employee</h3>
+    <div className="employee-form-page">
+      <div className="employee-form-card">
+        <h3>Add New Employee</h3>
 
-          <div className="form-grid">
-            <div className="form-group">
-              <label>Employee Name</label>
-              <input
-                ref={inputRef}
-                type="text"
-                placeholder="Enter Employee Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </div>
-
-            <div className="form-group">
-              <label>Email</label>
-              <input
-                type="email"
-                placeholder="Enter Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-
-            <div className="form-group">
-              <label>Department</label>
-              <select
-                value={department}
-                onChange={(e) => setDepartment(e.target.value)}
-              >
-                <option value="">Select Department</option>
-                <option value="IT">IT</option>
-                <option value="HR">HR</option>
-                <option value="Finance">Finance</option>
-                <option value="Marketing">Marketing</option>
-                <option value="Sales">Sales</option>
-                <option value="Operations">Operations</option>
-                <option value="Support">Support</option>
-              </select>
-            </div>
-
-            <div className="form-group">
-              <label>Phone Number</label>
-              <input
-                type="tel"
-                placeholder="Enter Phone Number"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-              />
-            </div>
-
-            <div className="form-group">
-              <label>Status</label>
-              <select
-                value={status}
-                onChange={(e) => setStatus(e.target.value)}
-              >
-                <option value="Active">Active</option>
-                <option value="Inactive">Inactive</option>
-              </select>
-            </div>
+        <div className="form-grid">
+          <div className="form-group">
+            <label>Employee Name</label>
+            <input
+              ref={inputRef}
+              type="text"
+              placeholder="Enter Employee Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
           </div>
 
-          <div className="button-group">
-            <button className="submit-btn" onClick={addEmployee}>
-              Save Employee
-            </button>
-
-            <button className="cancel-btn" onClick={onClose}>
-              Cancel
-            </button>
+          <div className="form-group">
+            <label>Email</label>
+            <input
+              type="email"
+              placeholder="Enter Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </div>
+
+          <div className="form-group">
+            <label>Department</label>
+            <select
+              value={department}
+              onChange={(e) => setDepartment(e.target.value)}
+            >
+              <option value="">Select Department</option>
+              <option value="IT">IT</option>
+              <option value="HR">HR</option>
+              <option value="Finance">Finance</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Sales">Sales</option>
+              <option value="Operations">Operations</option>
+              <option value="Support">Support</option>
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label>Phone Number</label>
+            <input
+              type="tel"
+              placeholder="Enter Phone Number"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Status</label>
+            <select
+              value={status}
+              onChange={(e) =>
+                setStatus(e.target.value as "Active" | "Inactive")
+              }
+            >
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="button-group">
+          <button
+            type="button"
+            className="submit-btn"
+            onClick={handleSave}
+          >
+            Save Employee
+          </button>
+
+          <button
+            type="button"
+            className="cancel-btn"
+            onClick={() => navigate("/employees")}
+          >
+            Cancel
+          </button>
         </div>
       </div>
     </div>
