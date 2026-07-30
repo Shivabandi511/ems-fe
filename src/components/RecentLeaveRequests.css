@@ -1,0 +1,91 @@
+.recent-requests{
+    background:#fff;
+    margin-top:20px;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.recent-header{
+    margin-bottom:20px;
+}
+
+.recent-requests table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.recent-requests th,
+.recent-requests td{
+    padding:14px;
+    border-bottom:1px solid #eee;
+    text-align:left;
+}
+
+.recent-requests th{
+    background:#f7f7f7;
+}
+
+.status{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.pending{
+    background:#fff7cc;
+    color:#d97706;
+}
+
+.approved{
+    background:#dcfce7;
+    color:#15803d;
+}
+
+.rejected{
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+.actions{
+    display:flex;
+    gap:8px;
+}
+
+.approve-btn,
+.reject-btn,
+.delete-btn{
+    border:none;
+    padding:7px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.approve-btn{
+    background:#16a34a;
+    color:#fff;
+}
+
+.reject-btn{
+    background:#f59e0b;
+    color:#fff;
+}
+
+.delete-btn{
+    background:#dc2626;
+    color:#fff;
+}
+
+.empty{
+    text-align:center;
+    padding:30px;
+}
+.recent-requests th {
+  background: #f3f4f6;
+  color: #1f2937;
+  font-weight: 600;
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}

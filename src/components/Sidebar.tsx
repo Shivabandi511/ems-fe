@@ -24,7 +24,7 @@ function Sidebar() {
           <span>Employees</span>
         </NavLink>
 
-        <NavLink to="/leave" className="nav-link">
+        <NavLink to="/leave-management" className="nav-link">
           <CalendarDays size={20} />
           <span>Leave Management</span>
         </NavLink>

@@ -1,7 +1,8 @@
 import { Routes, Route } from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout";
-import EmployeeForm from "./components/EmployeeForm";
+import EmployeeForm from "./components/employeeform";
+import LeaveForm from "./components/LeaveForm";
 
 import Dashboard from "./pages/Dashboard";
 import EmployeeList from "./pages/EmployeeList";
@@ -10,9 +11,6 @@ import LeaveManagement from "./pages/LeaveManagement";
 import Payroll from "./pages/Payroll";
 import Notifications from "./pages/Notifications";
 import NotFound from "./pages/NotFound";
-
-
-
 
 function App() {
   return (
@@ -23,9 +21,9 @@ function App() {
         <Route path="employee/:id" element={<EmployeeDetails />} />
         <Route path="employees/add" element={<EmployeeForm />} />
         <Route path="leave-management" element={<LeaveManagement />} />
+        <Route path="leave/apply" element={<LeaveForm />} />
         <Route path="payroll" element={<Payroll />} />
         <Route path="notifications" element={<Notifications />} />
-        
       </Route>
 
       <Route path="*" element={<NotFound />} />

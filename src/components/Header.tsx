@@ -6,7 +6,7 @@ function Header() {
     <header className="header">
 
       <div className="header-left">
-        <h1>Dashboard</h1>
+        <h1></h1>
       </div>
 
       <div className="header-right">

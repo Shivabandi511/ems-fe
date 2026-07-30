@@ -1,0 +1,38 @@
+.leave-form-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.leave-form {
+  width: 500px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.leave-form input,
+.leave-form select,
+.leave-form textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.leave-form button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.leave-form button:hover {
+  background: #1d4ed8;
+}

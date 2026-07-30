@@ -1,0 +1,49 @@
+.leave-balance{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.leave-balance-header{
+    margin-bottom:15px;
+}
+
+.leave-balance-header h2{
+    font-size:20px;
+    color:#222;
+}
+
+.leave-balance table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.leave-balance th,
+.leave-balance td{
+    padding:12px;
+    text-align:left;
+    border-bottom:1px solid #eee;
+}
+
+.leave-balance th{
+    background:#f8f9fa;
+    font-weight:600;
+}
+.leave-balance table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leave-balance th {
+  background-color: #0d0e11;   /* Blue background */
+  color: #ffffff;              /* White text */
+  padding: 12px;
+  text-align: left;
+}
+
+.leave-balance td {
+  padding: 12px;
+  color: #1f2937;              /* Dark text */
+  border-bottom: 1px solid #e5e7eb;
+}

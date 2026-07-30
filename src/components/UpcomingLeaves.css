@@ -1,0 +1,56 @@
+.upcoming-leaves{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.upcoming-header{
+    margin-bottom:20px;
+}
+
+.upcoming-header h2{
+    margin:0;
+}
+
+.leave-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+    border-bottom:1px solid #eee;
+}
+
+.leave-item:last-child{
+    border-bottom:none;
+}
+
+.leave-info h4{
+    margin:0;
+    font-size:16px;
+}
+
+.leave-info p{
+    margin:5px 0;
+    color:#666;
+}
+
+.leave-info span{
+    font-size:13px;
+    color:#888;
+}
+
+.approved-badge{
+    background:#dcfce7;
+    color:#15803d;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.empty-state{
+    text-align:center;
+    color:#888;
+    padding:30px 0;
+}
