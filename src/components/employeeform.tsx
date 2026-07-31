@@ -7,7 +7,7 @@ const EmployeeForm = () => {
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
-  const { employees, addEmployee } = useEmployee();
+  const { addEmployee } = useEmployee();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -25,15 +25,19 @@ const EmployeeForm = () => {
       return;
     }
 
-    addEmployee({
-      id: employees.length + 1,
+    const newEmployee = {
+      id: Date.now(),
       name,
       email,
       department,
       phone,
       designation: "Employee",
       status,
-    });
+    };
+
+    console.log("New Employee:", newEmployee);
+
+    addEmployee(newEmployee);
 
     alert("Employee added successfully!");
 
@@ -43,7 +47,7 @@ const EmployeeForm = () => {
   return (
     <div className="employee-form-page">
       <div className="employee-form-card">
-        <h3>Add New Employee</h3>
+        <h2>Add New Employee</h2>
 
         <div className="form-grid">
           <div className="form-group">

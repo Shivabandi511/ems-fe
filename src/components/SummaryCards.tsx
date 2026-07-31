@@ -1,10 +1,45 @@
 import "./SummaryCards.css";
 import { Users, UserCheck, UserX, Building2 } from "lucide-react";
 import { useEmployee } from "../context/EmployeeContext";
+import { useEmployees } from "../hooks/useEmployees";
 
 const SummaryCards = () => {
-  const { employees } = useEmployee();
+  // Local employees from Context
+  const { employees: localEmployees } = useEmployee();
 
+  // API employees from TanStack Query
+  const {
+    data: apiEmployees = [],
+    isLoading,
+    isError,
+  } = useEmployees();
+
+  if (isLoading) {
+    return <h3>Loading Dashboard...</h3>;
+  }
+
+  if (isError) {
+    return <h3>Unable to load dashboard.</h3>;
+  }
+
+  // Convert API data to your Employee model
+  const formattedApiEmployees = apiEmployees.map((emp) => ({
+    id: emp.id,
+    name: emp.name,
+    email: emp.email,
+    department: emp.company.name,
+    designation: "Employee",
+    phone: emp.phone,
+    status: "Active" as const,
+  }));
+
+  // Merge API + Local Employees
+  const employees = [
+    ...formattedApiEmployees,
+    ...localEmployees,
+  ];
+
+  // Dashboard Counts
   const totalEmployees = employees.length;
 
   const activeEmployees = employees.filter(

@@ -11,17 +11,12 @@ function Header() {
 
       <div className="header-right">
 
-        <div className="search-box">
-          <Search size={18} />
-          <input
-            type="text"
-            placeholder="Search employees..."
-          />
-        </div>
+       
+          
 
         <button className="notification-btn">
           <Bell size={20} />
-          <span className="badge">3</span>
+          <span className="badge"></span>
         </button>
 
         <div className="profile">

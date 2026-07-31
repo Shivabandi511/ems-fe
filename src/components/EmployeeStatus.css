@@ -1,81 +1,19 @@
-.employee-status{
-    background:#fff;
-    padding:20px;
-    border-radius:12px;
-    box-shadow:0 4px 12px rgba(0,0,0,.08);
+.status-active {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: #16a34a;
+  color: white;
+  border-radius: 20px;
+  font-size: 12px;
 }
 
-.status-header{
-    margin-bottom:20px;
-}
-
-.status-header h2{
-    font-size:20px;
-    color:#222;
-}
-
-.status-list{
-    display:flex;
-    flex-direction:column;
-    gap:15px;
-}
-
-.status-card{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    border-bottom:1px solid #eee;
-    padding-bottom:12px;
-}
-
-.avatar{
-    width:45px;
-    height:45px;
-    border-radius:50%;
-    background:#2563eb;
-    color:#fff;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-weight:bold;
-    font-size:18px;
-}
-
-.employee-info{
-    flex:1;
-    margin-left:15px;
-}
-
-.employee-info h4{
-    margin:0;
-    font-size:16px;
-}
-
-.employee-info p{
-    margin:4px 0 0;
-    color:#666;
-    font-size:13px;
-}
-
-.badge{
-    padding:6px 12px;
-    border-radius:20px;
-    font-size:13px;
-    font-weight:600;
-}
-
-.active{
-    background:#dcfce7;
-    color:#15803d;
-}
-
-.inactive{
-    background:#fee2e2;
-    color:#b91c1c;
-}
-
-.empty-message{
-    text-align:center;
-    color:#888;
-    padding:20px;
+.status-inactive {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: #dc2626;
+  color: white;
+  border-radius: 20px;
+  font-size: 12px;
 }
