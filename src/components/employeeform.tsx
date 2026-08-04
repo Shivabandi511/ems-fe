@@ -1,13 +1,30 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useEmployee } from "../context/EmployeeContext";
-import "./EmployeeForm.css";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const EmployeeForm = () => {
-  const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
-
   const { addEmployee } = useEmployee();
+
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -25,7 +42,7 @@ const EmployeeForm = () => {
       return;
     }
 
-    const newEmployee = {
+    addEmployee({
       id: Date.now(),
       name,
       email,
@@ -33,105 +50,152 @@ const EmployeeForm = () => {
       phone,
       designation: "Employee",
       status,
-    };
-
-    console.log("New Employee:", newEmployee);
-
-    addEmployee(newEmployee);
+    });
 
     alert("Employee added successfully!");
 
     navigate("/employees");
   };
 
-  return (
-    <div className="employee-form-page">
-      <div className="employee-form-card">
-        <h2>Add New Employee</h2>
+ return (
+  <div className="px-10 py-8">
+    <Card className="mx-auto max-w-6xl rounded-2xl border border-gray-200 bg-white shadow-xl">
+      <CardHeader className="border-b pb-6">
+        <CardTitle className="text-4xl font-bold text-gray-900">
+          Add New Employee
+        </CardTitle>
+      </CardHeader>
 
-        <div className="form-grid">
-          <div className="form-group">
-            <label>Employee Name</label>
-            <input
+      <CardContent className="pt-8">
+
+        <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
+
+          {/* Employee Name */}
+          <div className="space-y-3">
+            <Label htmlFor="name" className="text-base font-semibold">
+              Employee Name
+            </Label>
+
+            <Input
+              id="name"
               ref={inputRef}
-              type="text"
               placeholder="Enter Employee Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              className="h-12 rounded-lg"
             />
           </div>
 
-          <div className="form-group">
-            <label>Email</label>
-            <input
+          {/* Email */}
+          <div className="space-y-3">
+            <Label htmlFor="email" className="text-base font-semibold">
+              Email
+            </Label>
+
+            <Input
+              id="email"
               type="email"
               placeholder="Enter Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              className="h-12 rounded-lg"
             />
           </div>
 
-          <div className="form-group">
-            <label>Department</label>
-            <select
+          {/* Department */}
+          <div className="space-y-3">
+            <Label className="text-base font-semibold">
+              Department
+            </Label>
+
+            <Select
               value={department}
-              onChange={(e) => setDepartment(e.target.value)}
+              onValueChange={setDepartment}
             >
-              <option value="">Select Department</option>
-              <option value="IT">IT</option>
-              <option value="HR">HR</option>
-              <option value="Finance">Finance</option>
-              <option value="Marketing">Marketing</option>
-              <option value="Sales">Sales</option>
-              <option value="Operations">Operations</option>
-              <option value="Support">Support</option>
-            </select>
+              <SelectTrigger className="h-12 rounded-lg w-full">
+                <SelectValue placeholder="Select Department" />
+              </SelectTrigger>
+
+              <SelectContent>
+                <SelectItem value="IT">IT</SelectItem>
+                <SelectItem value="HR">HR</SelectItem>
+                <SelectItem value="Finance">Finance</SelectItem>
+                <SelectItem value="Marketing">Marketing</SelectItem>
+                <SelectItem value="Sales">Sales</SelectItem>
+                <SelectItem value="Operations">Operations</SelectItem>
+                <SelectItem value="Support">Support</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
-          <div className="form-group">
-            <label>Phone Number</label>
-            <input
+          {/* Phone */}
+          <div className="space-y-3">
+            <Label htmlFor="phone" className="text-base font-semibold">
+              Phone Number
+            </Label>
+
+            <Input
+              id="phone"
               type="tel"
               placeholder="Enter Phone Number"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
+              className="h-12 rounded-lg"
             />
           </div>
 
-          <div className="form-group">
-            <label>Status</label>
-            <select
+          {/* Status */}
+          <div className="space-y-3">
+            <Label className="text-base font-semibold">
+              Status
+            </Label>
+
+            <Select
               value={status}
-              onChange={(e) =>
-                setStatus(e.target.value as "Active" | "Inactive")
+              onValueChange={(value) =>
+                setStatus(value as "Active" | "Inactive")
               }
             >
-              <option value="Active">Active</option>
-              <option value="Inactive">Inactive</option>
-            </select>
+              <SelectTrigger className="h-12 rounded-lg w-full">
+                <SelectValue />
+              </SelectTrigger>
+
+              <SelectContent>
+                <SelectItem value="Active">
+                  Active
+                </SelectItem>
+
+                <SelectItem value="Inactive">
+                  Inactive
+                </SelectItem>
+              </SelectContent>
+            </Select>
           </div>
+
         </div>
 
-        <div className="button-group">
-          <button
-            type="button"
-            className="submit-btn"
-            onClick={handleSave}
-          >
-            Save Employee
-          </button>
+        <div className="mt-10 flex justify-end gap-4 border-t pt-6">
 
-          <button
-            type="button"
-            className="cancel-btn"
+          <Button
+            variant="outline"
+            className="h-11 rounded-lg px-8"
             onClick={() => navigate("/employees")}
           >
             Cancel
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};
+          </Button>
 
+          <Button
+            className="h-11 rounded-lg bg-black px-8 text-white hover:bg-gray-800"
+            onClick={handleSave}
+          >
+            Save Employee
+          </Button>
+
+        </div>
+
+      </CardContent>
+    </Card>
+  </div>
+);
+}
 export default EmployeeForm;
