@@ -1,3 +1,5 @@
+import { createEmployee } from "../api/employeeApi";
+
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useEmployee } from "../context/EmployeeContext";
@@ -32,30 +34,87 @@ const EmployeeForm = () => {
   const [phone, setPhone] = useState("");
   const [status, setStatus] = useState<"Active" | "Inactive">("Active");
 
+  const [loading, setLoading] = useState(false);
+const [apiError, setApiError] = useState("");
+const [successMessage, setSuccessMessage] = useState("");
+
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  const handleSave = () => {
-    if (!name || !email || !department || !phone) {
-      alert("Please fill all fields.");
-      return;
-    }
+  const handleSave = async () => {
+  if (!name.trim()) {
+  setApiError("Employee name is required.");
+  return;
+}
+
+if (!email.trim()) {
+  setApiError("Email is required.");
+  return;
+}
+
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailRegex.test(email)) {
+  setApiError("Please enter a valid email.");
+  return;
+}
+
+if (!department) {
+  setApiError("Please select a department.");
+  return;
+}
+
+if (!/^\d{10}$/.test(phone)) {
+  setApiError("Phone number must be exactly 10 digits.");
+  return;
+}
+
+  setApiError("");
+  setSuccessMessage("");
+
+  const employee = {
+    name,
+    email,
+    department,
+    phone,
+    designation: "Employee",
+    status,
+  };
+
+  try {
+    setLoading(true);
+
+    const response = await createEmployee(employee);
 
     addEmployee({
-      id: Date.now(),
-      name,
-      email,
-      department,
-      phone,
-      designation: "Employee",
-      status,
+      id: response.id || Date.now(),
+      name: employee.name,
+      email: employee.email,
+      department: employee.department,
+      phone: employee.phone,
+      designation: employee.designation,
+      status: employee.status,
     });
 
-    alert("Employee added successfully!");
+    setSuccessMessage("Employee added successfully!");
 
-    navigate("/employees");
-  };
+    setName("");
+    setEmail("");
+    setDepartment("");
+    setPhone("");
+    setStatus("Active");
+
+    setTimeout(() => {
+      navigate("/employees");
+    }, 1000);
+  } catch (error) {
+    console.error(error);
+    setApiError("Failed to create employee.");
+  } finally {
+    setLoading(false);
+  }
+};
 
  return (
   <div className="px-10 py-8">
@@ -174,22 +233,36 @@ const EmployeeForm = () => {
 
         </div>
 
+        {apiError && (
+  <div className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
+    {apiError}
+  </div>
+)}
+
+{successMessage && (
+  <div className="mb-6 rounded-lg border border-green-200 bg-green-50 p-4 text-green-700">
+    {successMessage}
+  </div>
+)}
+
         <div className="mt-10 flex justify-end gap-4 border-t pt-6">
 
           <Button
-            variant="outline"
-            className="h-11 rounded-lg px-8"
-            onClick={() => navigate("/employees")}
-          >
-            Cancel
-          </Button>
+  variant="outline"
+  className="h-11 rounded-lg px-8"
+  onClick={() => navigate("/employees")}
+  disabled={loading}
+>
+  Cancel
+</Button>
 
           <Button
-            className="h-11 rounded-lg bg-black px-8 text-white hover:bg-gray-800"
-            onClick={handleSave}
-          >
-            Save Employee
-          </Button>
+  onClick={handleSave}
+  disabled={loading}
+  className="h-11 rounded-lg bg-black px-8 text-white hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed"
+>
+  {loading ? "Saving..." : "Save Employee"}
+</Button>
 
         </div>
 
