@@ -4,10 +4,7 @@ import type { Leave } from "../types/Leave";
 interface LeaveContextType {
   leaves: Leave[];
   addLeave: (leave: Leave) => void;
-  updateLeaveStatus: (
-    id: number,
-    status: "Approved" | "Rejected"
-  ) => void;
+  updateLeaveStatus: (id: number, status: "Approved" | "Rejected") => void;
   deleteLeave: (id: number) => void;
 }
 
@@ -20,21 +17,14 @@ export const LeaveProvider = ({ children }: { children: React.ReactNode }) => {
     setLeaves((prev) => [...prev, leave]);
   };
 
-  const updateLeaveStatus = (
-    id: number,
-    status: "Approved" | "Rejected"
-  ) => {
+  const updateLeaveStatus = (id: number, status: "Approved" | "Rejected") => {
     setLeaves((prev) =>
-      prev.map((leave) =>
-        leave.id === id ? { ...leave, status } : leave
-      )
+      prev.map((leave) => (leave.id === id ? { ...leave, status } : leave))
     );
   };
 
   const deleteLeave = (id: number) => {
-    setLeaves((prev) =>
-      prev.filter((leave) => leave.id !== id)
-    );
+    setLeaves((prev) => prev.filter((leave) => leave.id !== id));
   };
 
   // 👇 Put the provider here

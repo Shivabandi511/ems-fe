@@ -1,4 +1,14 @@
 import { useNavigate } from "react-router-dom";
+import {
+  Mail,
+  Phone,
+  Building2,
+  BadgeCheck,
+  Pencil,
+  Trash2,
+  Eye,
+} from "lucide-react";
+
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -25,69 +35,55 @@ const EmployeeCard = ({
   const navigate = useNavigate();
 
   return (
-    <Card className="rounded-2xl border border-gray-200 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <Card className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
       <CardContent className="p-6">
+        {/* Header */}
+        <div className="mb-6 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-2xl font-bold text-white shadow-lg">
+              {employee.name.charAt(0).toUpperCase()}
+            </div>
 
-        {/* Avatar */}
-        <div className="mb-5 flex items-center gap-4">
+            <div>
+              <h2 className="text-xl font-bold text-gray-800">
+                {employee.name}
+              </h2>
 
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-black text-xl font-bold text-white">
-            {employee.name.charAt(0).toUpperCase()}
+              <p className="text-sm text-gray-500">
+                {employee.designation}
+              </p>
+            </div>
           </div>
 
-          <div>
-            <h2 className="text-xl font-bold text-gray-800">
-              {employee.name}
-            </h2>
-
-            <p className="text-sm text-gray-500">
-              {employee.designation}
-            </p>
-          </div>
-
+          <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">
+            #{employee.id}
+          </span>
         </div>
 
-        {/* Employee Details */}
-
-        <div className="space-y-3">
-
-          <div className="flex justify-between">
-            <span className="font-semibold text-gray-600">
-              Email
-            </span>
-
-            <span className="text-gray-800">
-              {employee.email}
-            </span>
+        {/* Details */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-3 text-gray-700">
+            <Mail size={18} className="text-blue-600" />
+            <span className="break-all">{employee.email}</span>
           </div>
 
-          <div className="flex justify-between">
-            <span className="font-semibold text-gray-600">
-              Phone
-            </span>
-
-            <span className="text-gray-800">
-              {employee.phone}
-            </span>
+          <div className="flex items-center gap-3 text-gray-700">
+            <Phone size={18} className="text-green-600" />
+            <span>{employee.phone}</span>
           </div>
 
-          <div className="flex justify-between">
-            <span className="font-semibold text-gray-600">
-              Department
-            </span>
-
-            <span className="text-gray-800">
-              {employee.department}
-            </span>
+          <div className="flex items-center gap-3 text-gray-700">
+            <Building2 size={18} className="text-orange-600" />
+            <span>{employee.department}</span>
           </div>
 
-          <div className="flex justify-between items-center">
-            <span className="font-semibold text-gray-600">
+          <div className="flex items-center justify-between">
+            <span className="font-medium text-gray-600">
               Status
             </span>
 
             <span
-              className={`rounded-full px-3 py-1 text-xs font-semibold ${
+              className={`rounded-full px-4 py-1 text-sm font-semibold ${
                 employee.status === "Active"
                   ? "bg-green-100 text-green-700"
                   : "bg-red-100 text-red-700"
@@ -96,19 +92,17 @@ const EmployeeCard = ({
               {employee.status}
             </span>
           </div>
-
         </div>
 
-        {/* Buttons */}
-
-        <div className="mt-6 flex flex-wrap gap-2">
-
+        {/* Action Buttons */}
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Button
-            className="flex-1"
             onClick={() =>
               navigate(`/employee/${employee.id}`)
             }
+            className="gap-2"
           >
+            <Eye size={16} />
             View
           </Button>
 
@@ -116,34 +110,34 @@ const EmployeeCard = ({
             <>
               <Button
                 variant="outline"
-                className="flex-1"
+                className="gap-2"
                 onClick={() =>
                   navigate(`/employees/edit/${employee.id}`)
                 }
               >
+                <Pencil size={16} />
                 Edit
               </Button>
 
               <Button
                 variant="destructive"
-                className="flex-1"
+                className="gap-2"
                 onClick={() => {
                   if (
                     window.confirm(
-                      "Delete this employee?"
+                      `Delete ${employee.name}?`
                     )
                   ) {
                     deleteEmployee(employee.id);
                   }
                 }}
               >
+                <Trash2 size={16} />
                 Delete
               </Button>
             </>
           )}
-
         </div>
-
       </CardContent>
     </Card>
   );

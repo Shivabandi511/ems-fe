@@ -12,14 +12,10 @@ const LeaveManagement = () => {
 
   return (
     <div className="leave-dashboard">
-
       <div className="leave-header">
         <h1>Leave Management</h1>
 
-        <button
-          className="apply-btn"
-          onClick={() => navigate("/leave/apply")}
-        >
+        <button className="apply-btn" onClick={() => navigate("/leave/apply")}>
           Apply Leave
         </button>
       </div>

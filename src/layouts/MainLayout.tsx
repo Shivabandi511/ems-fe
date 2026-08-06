@@ -1,25 +1,28 @@
 import { Outlet } from "react-router-dom";
-import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
+import Header from "../components/Header";
 import Footer from "../components/Footer";
-import "./MainLayout.css";
 
-function MainLayout() {
+const MainLayout = () => {
   return (
-    <div className="layout">
+    <div className="min-h-screen bg-slate-100">
+
       <Sidebar />
 
-      <div className="main-section">
+      <div className="lg:ml-72">
+
         <Header />
 
-        <main className="page-content">
+        <main className="pt-20 lg:pt-6 px-4 md:px-6">
           <Outlet />
         </main>
 
         <Footer />
+
       </div>
+
     </div>
   );
-}
+};
 
 export default MainLayout;

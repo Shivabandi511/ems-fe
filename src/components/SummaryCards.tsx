@@ -8,11 +8,7 @@ const SummaryCards = () => {
   const { employees: localEmployees } = useEmployee();
 
   // API employees from TanStack Query
-  const {
-    data: apiEmployees = [],
-    isLoading,
-    isError,
-  } = useEmployees();
+  const { data: apiEmployees = [], isLoading, isError } = useEmployees();
 
   if (isLoading) {
     return <h3>Loading Dashboard...</h3>;
@@ -34,10 +30,7 @@ const SummaryCards = () => {
   }));
 
   // Merge API + Local Employees
-  const employees = [
-    ...formattedApiEmployees,
-    ...localEmployees,
-  ];
+  const employees = [...formattedApiEmployees, ...localEmployees];
 
   // Dashboard Counts
   const totalEmployees = employees.length;
@@ -50,9 +43,7 @@ const SummaryCards = () => {
     (emp) => emp.status === "Inactive"
   ).length;
 
-  const totalDepartments = new Set(
-    employees.map((emp) => emp.department)
-  ).size;
+  const totalDepartments = new Set(employees.map((emp) => emp.department)).size;
 
   const cards = [
     {
@@ -85,10 +76,7 @@ const SummaryCards = () => {
     <div className="summary-grid">
       {cards.map((card, index) => (
         <div className="summary-card" key={index}>
-          <div
-            className="summary-icon"
-            style={{ backgroundColor: card.color }}
-          >
+          <div className="summary-icon" style={{ backgroundColor: card.color }}>
             {card.icon}
           </div>
 

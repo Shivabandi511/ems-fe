@@ -7,9 +7,9 @@ import "./index.css";
 import App from "./App";
 import { EmployeeProvider } from "./context/EmployeeContext";
 import { LeaveProvider } from "./context/LeaveContext";
-
+import EmployeeService from "./services/employeeService";
 const queryClient = new QueryClient();
-
+EmployeeService.initializeEmployees();
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>

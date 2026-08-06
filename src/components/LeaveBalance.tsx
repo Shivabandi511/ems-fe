@@ -4,7 +4,12 @@ import { useLeave } from "../context/LeaveContext";
 const LeaveBalance = () => {
   const { leaves } = useLeave();
 
-  const leaveTypes = ["Annual Leave", "Casual Leave", "Sick Leave", "Unpaid Leave"];
+  const leaveTypes = [
+    "Annual Leave",
+    "Casual Leave",
+    "Sick Leave",
+    "Unpaid Leave",
+  ];
 
   const allocation: Record<string, number> = {
     "Annual Leave": 20,

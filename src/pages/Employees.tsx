@@ -6,10 +6,7 @@ import { useEmployee } from "../context/EmployeeContext";
 const Employees = () => {
   const navigate = useNavigate();
 
-  const {
-    employees,
-    deleteEmployee,
-  } = useEmployee();
+  const { employees, deleteEmployee } = useEmployee();
 
   const [search, setSearch] = useState("");
   const [departmentFilter, setDepartmentFilter] = useState("All");
@@ -21,38 +18,24 @@ const Employees = () => {
       emp.id.toString().includes(search);
 
     const matchesDepartment =
-      departmentFilter === "All" ||
-      emp.department === departmentFilter;
+      departmentFilter === "All" || emp.department === departmentFilter;
 
-    const matchesStatus =
-      statusFilter === "All" ||
-      emp.status === statusFilter;
+    const matchesStatus = statusFilter === "All" || emp.status === statusFilter;
 
-    return (
-      matchesSearch &&
-      matchesDepartment &&
-      matchesStatus
-    );
+    return matchesSearch && matchesDepartment && matchesStatus;
   });
 
   return (
     <div className="employees">
-
       <div className="employee-header">
-
         <h2>Employees</h2>
 
-        <button
-          className="add-btn"
-          onClick={() => navigate("/employees/add")}
-        >
+        <button className="add-btn" onClick={() => navigate("/employees/add")}>
           + Add Employee
         </button>
-
       </div>
 
       <div className="top-controls">
-
         <input
           className="search-box"
           type="text"
@@ -63,9 +46,7 @@ const Employees = () => {
 
         <select
           value={departmentFilter}
-          onChange={(e) =>
-            setDepartmentFilter(e.target.value)
-          }
+          onChange={(e) => setDepartmentFilter(e.target.value)}
         >
           <option value="All">All Departments</option>
           <option value="IT">IT</option>
@@ -79,21 +60,16 @@ const Employees = () => {
 
         <select
           value={statusFilter}
-          onChange={(e) =>
-            setStatusFilter(e.target.value)
-          }
+          onChange={(e) => setStatusFilter(e.target.value)}
         >
           <option value="All">All Status</option>
           <option value="Active">Active</option>
           <option value="Inactive">Inactive</option>
         </select>
-
       </div>
 
       <table>
-
         <thead>
-
           <tr>
             <th>ID</th>
             <th>Name</th>
@@ -103,11 +79,9 @@ const Employees = () => {
             <th>Status</th>
             <th>Actions</th>
           </tr>
-
         </thead>
 
         <tbody>
-
           {filteredEmployees.length === 0 ? (
             <tr>
               <td colSpan={7} style={{ textAlign: "center" }}>
@@ -117,7 +91,6 @@ const Employees = () => {
           ) : (
             filteredEmployees.map((emp) => (
               <tr key={emp.id}>
-
                 <td>{emp.id}</td>
 
                 <td>{emp.name}</td>
@@ -131,21 +104,16 @@ const Employees = () => {
                 <td>{emp.status}</td>
 
                 <td className="action-buttons">
-
                   <button
                     className="view-btn"
-                    onClick={() =>
-                      navigate(`/employee/${emp.id}`)
-                    }
+                    onClick={() => navigate(`/employee/${emp.id}`)}
                   >
                     View
                   </button>
 
                   <button
                     className="edit-btn"
-                    onClick={() =>
-                      navigate(`/employees/edit/${emp.id}`)
-                    }
+                    onClick={() => navigate(`/employees/edit/${emp.id}`)}
                   >
                     Edit
                   </button>
@@ -153,28 +121,19 @@ const Employees = () => {
                   <button
                     className="delete-btn"
                     onClick={() => {
-                      if (
-                        window.confirm(
-                          "Delete this employee?"
-                        )
-                      ) {
+                      if (window.confirm("Delete this employee?")) {
                         deleteEmployee(emp.id);
                       }
                     }}
                   >
                     Delete
                   </button>
-
                 </td>
-
               </tr>
             ))
           )}
-
         </tbody>
-
       </table>
-
     </div>
   );
 };

@@ -1,10 +1,5 @@
 import "./LeaveCards.css";
-import {
-  CalendarDays,
-  CalendarCheck,
-  Clock3,
-  CalendarX2,
-} from "lucide-react";
+import { CalendarDays, CalendarCheck, Clock3, CalendarX2 } from "lucide-react";
 import { useLeave } from "../context/LeaveContext";
 
 const LeaveCards = () => {
@@ -57,10 +52,7 @@ const LeaveCards = () => {
     <div className="leave-cards">
       {cards.map((card, index) => (
         <div className="leave-card" key={index}>
-          <div
-            className="leave-icon"
-            style={{ background: card.color }}
-          >
+          <div className="leave-icon" style={{ background: card.color }}>
             {card.icon}
           </div>
 

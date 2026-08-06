@@ -1,39 +1,47 @@
-import "./Header.css";
-import { Bell, Search } from "lucide-react";
+import { Bell } from "lucide-react";
 
-function Header() {
+const Header = () => {
   return (
-    <header className="header">
+    <header className="flex h-16 items-center justify-between border-b bg-white px-6 shadow-sm">
+      {/* Left */}
+      <div>
+        <h1 className="text-2xl font-bold text-slate-800">
+          Employee Management System
+        </h1>
 
-      <div className="header-left">
-        <h1></h1>
+        <p className="text-sm text-slate-500">
+          Welcome back, Shiva
+        </p>
       </div>
 
-      <div className="header-right">
+      {/* Right */}
+      <div className="flex items-center gap-5">
+        {/* Notification */}
+        <button className="relative rounded-full p-2 transition hover:bg-slate-100">
+          <Bell size={22} />
 
-       
-          
-
-        <button className="notification-btn">
-          <Bell size={20} />
-          <span className="badge"></span>
+          <span className="absolute right-1 top-1 h-2.5 w-2.5 rounded-full bg-red-500"></span>
         </button>
 
-        <div className="profile">
-          <div className="profile-image">
+        {/* Profile */}
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-semibold text-white">
             S
           </div>
 
-          <div>
-            <h4>Shiva</h4>
-            <p>Manager</p>
+          <div className="hidden sm:block">
+            <h4 className="font-semibold text-slate-800">
+              Shiva
+            </h4>
+
+            <p className="text-sm text-slate-500">
+              Manager
+            </p>
           </div>
         </div>
-
       </div>
-
     </header>
   );
-}
+};
 
 export default Header;

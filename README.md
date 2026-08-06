@@ -17,9 +17,9 @@ If you are developing a production application, we recommend updating the config
 
 ```js
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(["dist"]),
   {
-    files: ['**/*.{ts,tsx}'],
+    files: ["**/*.{ts,tsx}"],
     extends: [
       // Other configs...
 
@@ -34,45 +34,44 @@ export default defineConfig([
     ],
     languageOptions: {
       parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
         tsconfigRootDir: import.meta.dirname,
       },
       // other options...
     },
   },
-])
-
+]);
 ```
 
 You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
 ```js
 // eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+import reactX from "eslint-plugin-react-x";
+import reactDom from "eslint-plugin-react-dom";
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(["dist"]),
   {
-    files: ['**/*.{ts,tsx}'],
+    files: ["**/*.{ts,tsx}"],
     extends: [
       // Other configs...
       // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
+      reactX.configs["recommended-typescript"],
       // Enable lint rules for React DOM
       reactDom.configs.recommended,
     ],
     languageOptions: {
       parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
         tsconfigRootDir: import.meta.dirname,
       },
       // other options...
     },
   },
-])
-
+]);
 ```
+
 Employee Management System – Day 11 Git & GitHub Workflow
 
 Overview
@@ -81,7 +80,6 @@ This document summarizes the Git and GitHub activities completed during Day 11 a
 Date: 27-07-2026 Project: Employee Management System
 
 Tasks Completed
-
 
 Verified Git installation
 Configured Git username and email
@@ -95,7 +93,6 @@ Practiced merge conflict resolution
 Pushed the feature branch to GitHub
 Prepared Git workflow documentation
 
-
 Git Commands Executed
 
 1. Verify Git Installation
@@ -105,15 +102,11 @@ git config --global user.name
 git config --global user.email
 git config --global --list
 
-
-
 2. Clone Repository
 
 git clone <repository-url>
 cd employee-management-system
 code .
-
-
 
 3. Create Day 11 Feature Branch
 
@@ -123,13 +116,9 @@ git checkout -b feature/day11-git-workflow
 git branch
 git push -u origin feature/day11-git-workflow
 
-
-
 4. Check Repository Status
 
 git status
-
-
 
 5. Stage Files
 
@@ -139,20 +128,14 @@ git add .
 Stage a specific file:
 git add <filepath>
 
-
-
 6. Commit Changes
 
 git commit -m "feat: complete Day 11 Git workflow tasks"
-
-
 
 7. View Branches
 
 git branch
 git branch -a
-
-
 
 8. Switch Branches
 
@@ -160,19 +143,13 @@ git checkout main
 git checkout feature/day11-git-workflow
 git checkout -b feature/day11-practice
 
-
-
 9. View Remote Repository
 
 git remote -v
 
-
-
 10. Pull Latest Changes
 
 git pull origin main
-
-
 
 11. Push Changes
 
@@ -182,14 +159,10 @@ git push -u origin feature/day11-git-workflow
 Subsequent pushes:
 git push
 
-
-
 12. Merge Branches
 
 git merge feature/header-update
 git merge feature/sidebar-update
-
-
 
 13. Resolve Merge Conflicts
 
@@ -197,40 +170,33 @@ git add .
 git commit -m "fix: resolve merge conflict"
 git push
 
-
-
 14. View Commit History
 
 git log --oneline
 
-
-
 Git Workflow
 
 Working Directory
-        │
-        ▼
+│
+▼
 git add
-        │
-        ▼
+│
+▼
 Staging Area
-        │
-        ▼
+│
+▼
 git commit
-        │
-        ▼
+│
+▼
 Local Repository
-        │
-        ▼
+│
+▼
 git push
-        │
-        ▼
+│
+▼
 Remote Repository (GitHub)
 
-
-
 Branches Used
-
 
 main
 feature/day11-git-workflow
@@ -238,9 +204,7 @@ feature/day11-practice
 feature/header-update
 feature/sidebar-update
 
-
 Learning Outcomes
-
 
 Understood Git version control.
 Learned Local, Staging, and Remote repositories.

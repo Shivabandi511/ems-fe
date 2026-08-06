@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState } from "react";
 import type { Employee } from "../types/Employee";
+import EmployeeService from "../services/employeeService";
 
 interface EmployeeContextType {
   employees: Employee[];
@@ -17,32 +18,24 @@ export const EmployeeProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [employees, setEmployees] = useState<Employee[]>(
+    EmployeeService.getEmployees()
+  );
 
   const addEmployee = (employee: Employee) => {
-  setEmployees((prev) => {
-    const updatedEmployees = [...prev, employee];
+    EmployeeService.addEmployee(employee);
+    setEmployees(EmployeeService.getEmployees());
+  };
 
-    console.log("Employee Added:", employee);
-    console.log("Current Employees:", updatedEmployees);
-
-    return updatedEmployees;
-  });
-};
-
-  const updateEmployee = (updatedEmployee: Employee) => {
-    setEmployees((prev) =>
-      prev.map((emp) =>
-        emp.id === updatedEmployee.id ? updatedEmployee : emp
-      )
-    );
+  const updateEmployee = (employee: Employee) => {
+    EmployeeService.updateEmployee(employee);
+    setEmployees(EmployeeService.getEmployees());
   };
 
   const deleteEmployee = (id: number) => {
     if (window.confirm("Delete this employee?")) {
-      setEmployees((prev) =>
-        prev.filter((emp) => emp.id !== id)
-      );
+      EmployeeService.deleteEmployee(id);
+      setEmployees(EmployeeService.getEmployees());
     }
   };
 

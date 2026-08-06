@@ -1,29 +1,29 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body,
 html,
 #root {
-    width: 100%;
-    height: 100%;
-    background: #F4F7FC;
-    overflow-x: hidden;
+  width: 100%;
+  height: 100%;
+  background: #f4f7fc;
+  overflow-x: hidden;
 }
 
 .app {
-    min-height: 100vh;
+  min-height: 100vh;
 }
 
 .layout {
-    display: flex;
-    min-height: calc(100vh - 70px);
+  display: flex;
+  min-height: calc(100vh - 70px);
 }
 
 .content {
-    flex: 1;
-    padding: 25px;
-    overflow-y: auto;
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
 }

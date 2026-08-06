@@ -1,46 +1,46 @@
-.leave-cards{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:20px;
+.leave-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
-.leave-card{
-    background:#fff;
-    padding:20px;
-    border-radius:12px;
-    display:flex;
-    align-items:center;
-    gap:18px;
-    box-shadow:0 5px 15px rgba(0,0,0,.08);
+.leave-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
 }
 
-.leave-icon{
-    width:55px;
-    height:55px;
-    border-radius:12px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    color:#fff;
+.leave-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
 }
 
-.leave-card h5{
-    margin:0;
-    color:#666;
+.leave-card h5 {
+  margin: 0;
+  color: #666;
 }
 
-.leave-card h2{
-    margin-top:8px;
+.leave-card h2 {
+  margin-top: 8px;
 }
 
-@media(max-width:992px){
-    .leave-cards{
-        grid-template-columns:repeat(2,1fr);
-    }
+@media (max-width: 992px) {
+  .leave-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-@media(max-width:600px){
-    .leave-cards{
-        grid-template-columns:1fr;
-    }
+@media (max-width: 600px) {
+  .leave-cards {
+    grid-template-columns: 1fr;
+  }
 }

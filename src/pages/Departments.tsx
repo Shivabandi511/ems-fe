@@ -34,17 +34,13 @@ const departments = [
 const Departments = () => {
   return (
     <div className="departments">
-
       <div className="department-header">
         <h2>Departments</h2>
 
-        <button className="add-btn">
-          + Add Department
-        </button>
+        <button className="add-btn">+ Add Department</button>
       </div>
 
       <div className="department-cards">
-
         <div className="card">
           <h3>Total Departments</h3>
           <h1>{departments.length}</h1>
@@ -52,22 +48,16 @@ const Departments = () => {
 
         <div className="card">
           <h3>Total Employees</h3>
-          <h1>
-            {departments.reduce((sum, dept) => sum + dept.employees, 0)}
-          </h1>
+          <h1>{departments.reduce((sum, dept) => sum + dept.employees, 0)}</h1>
         </div>
 
         <div className="card">
           <h3>Active Departments</h3>
-          <h1>
-            {departments.filter((d) => d.status === "Active").length}
-          </h1>
+          <h1>{departments.filter((d) => d.status === "Active").length}</h1>
         </div>
-
       </div>
 
       <div className="table-card">
-
         <table>
           <thead>
             <tr>
@@ -89,11 +79,7 @@ const Departments = () => {
 
                 <td>
                   <span
-                    className={
-                      dept.status === "Active"
-                        ? "active"
-                        : "inactive"
-                    }
+                    className={dept.status === "Active" ? "active" : "inactive"}
                   >
                     {dept.status}
                   </span>
@@ -102,9 +88,7 @@ const Departments = () => {
             ))}
           </tbody>
         </table>
-
       </div>
-
     </div>
   );
 };

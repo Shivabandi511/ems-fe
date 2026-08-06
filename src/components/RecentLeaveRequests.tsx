@@ -34,9 +34,7 @@ const RecentLeaveRequests = () => {
                 <td>{leave.reason}</td>
 
                 <td>
-                  <span
-                    className={`status ${leave.status.toLowerCase()}`}
-                  >
+                  <span className={`status ${leave.status.toLowerCase()}`}>
                     {leave.status}
                   </span>
                 </td>
@@ -44,18 +42,14 @@ const RecentLeaveRequests = () => {
                 <td className="actions">
                   <button
                     className="approve-btn"
-                    onClick={() =>
-                      updateLeaveStatus(leave.id, "Approved")
-                    }
+                    onClick={() => updateLeaveStatus(leave.id, "Approved")}
                   >
                     Approve
                   </button>
 
                   <button
                     className="reject-btn"
-                    onClick={() =>
-                      updateLeaveStatus(leave.id, "Rejected")
-                    }
+                    onClick={() => updateLeaveStatus(leave.id, "Rejected")}
                   >
                     Reject
                   </button>

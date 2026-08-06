@@ -7,10 +7,7 @@ const UpcomingLeaves = () => {
   const today = new Date();
 
   const upcomingLeaves = leaves.filter((leave) => {
-    return (
-      leave.status === "Approved" &&
-      new Date(leave.fromDate) >= today
-    );
+    return leave.status === "Approved" && new Date(leave.fromDate) >= today;
   });
 
   return (
@@ -30,15 +27,11 @@ const UpcomingLeaves = () => {
               </span>
             </div>
 
-            <span className="approved-badge">
-              {leave.status}
-            </span>
+            <span className="approved-badge">{leave.status}</span>
           </div>
         ))
       ) : (
-        <div className="empty-state">
-          No upcoming approved leaves.
-        </div>
+        <div className="empty-state">No upcoming approved leaves.</div>
       )}
     </div>
   );

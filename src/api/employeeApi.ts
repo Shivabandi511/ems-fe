@@ -27,18 +27,13 @@ export const fetchEmployees = async (): Promise<EmployeeApi[]> => {
 };
 
 // POST Employee
-export const createEmployee = async (
-  employee: EmployeeRequest
-) => {
+export const createEmployee = async (employee: EmployeeRequest) => {
   const response = await api.post("/users", employee);
   return response.data;
 };
 
 // PUT Employee
-export const updateEmployee = async (
-  id: number,
-  employee: EmployeeRequest
-) => {
+export const updateEmployee = async (id: number, employee: EmployeeRequest) => {
   const response = await api.put(`/users/${id}`, employee);
   return response.data;
 };

@@ -5,11 +5,7 @@ import "./LeaveTable.css";
 const LeaveTable = () => {
   const { employees: localEmployees } = useEmployee();
 
-  const {
-    data: apiEmployees = [],
-    isLoading,
-    isError,
-  } = useEmployees();
+  const { data: apiEmployees = [], isLoading, isError } = useEmployees();
 
   if (isLoading) {
     return <h3>Loading...</h3>;
@@ -29,10 +25,7 @@ const LeaveTable = () => {
     status: "Active" as const,
   }));
 
-  const employees = [
-    ...formattedApiEmployees,
-    ...localEmployees,
-  ];
+  const employees = [...formattedApiEmployees, ...localEmployees];
 
   return (
     <div className="leave-table">

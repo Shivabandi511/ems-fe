@@ -1,18 +1,18 @@
-.dashboard{
-    padding:25px;
-    background:#d9d9dc;
-    min-height:100vh;
+.dashboard {
+  padding: 25px;
+  background: #d9d9dc;
+  min-height: 100vh;
 }
 
-.dashboard-grid{
-    display:grid;
-    grid-template-columns:2fr 1fr;
-    gap:20px;
-    margin-top:20px;
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
 }
 
-@media(max-width:992px){
-    .dashboard-grid{
-        grid-template-columns:1fr;
-    }
+@media (max-width: 992px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
 }

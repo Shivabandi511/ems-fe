@@ -3,7 +3,7 @@
   border-radius: 12px;
   padding: 20px;
   text-align: center;
-  box-shadow: 0 3px 12px rgba(0,0,0,.08);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
   transition: 0.3s;
 }
 
@@ -51,8 +51,8 @@
   margin-top: 20px;
 }
 
-@media(max-width:768px){
-  .card-buttons{
-      flex-direction:column;
+@media (max-width: 768px) {
+  .card-buttons {
+    flex-direction: column;
   }
 }

@@ -1,23 +1,14 @@
 import "./PayrollOverview.css";
 import { useEmployee } from "../context/EmployeeContext";
 import { useEmployees } from "../hooks/useEmployees";
-import {
-  IndianRupee,
-  Users,
-  UserCheck,
-  UserX,
-} from "lucide-react";
+import { IndianRupee, Users, UserCheck, UserX } from "lucide-react";
 
 const PayrollOverview = () => {
   // Local employees
   const { employees: localEmployees } = useEmployee();
 
   // API employees
-  const {
-    data: apiEmployees = [],
-    isLoading,
-    isError,
-  } = useEmployees();
+  const { data: apiEmployees = [], isLoading, isError } = useEmployees();
 
   if (isLoading) {
     return (
@@ -47,10 +38,7 @@ const PayrollOverview = () => {
   }));
 
   // Merge API + Local employees
-  const employees = [
-    ...formattedApiEmployees,
-    ...localEmployees,
-  ];
+  const employees = [...formattedApiEmployees, ...localEmployees];
 
   // Dashboard calculations
   const totalEmployees = employees.length;
@@ -66,24 +54,20 @@ const PayrollOverview = () => {
   // Example salary calculation
   const salaryPerEmployee = 30000;
 
-  const estimatedPayroll =
-    totalEmployees * salaryPerEmployee;
+  const estimatedPayroll = totalEmployees * salaryPerEmployee;
 
   return (
     <div className="payroll-overview">
       <h2>Payroll Overview</h2>
 
       <div className="payroll-grid">
-
         <div className="payroll-card">
           <IndianRupee size={28} />
 
           <div>
             <h4>Estimated Payroll</h4>
 
-            <h3>
-              ₹ {estimatedPayroll.toLocaleString()}
-            </h3>
+            <h3>₹ {estimatedPayroll.toLocaleString()}</h3>
           </div>
         </div>
 
@@ -116,7 +100,6 @@ const PayrollOverview = () => {
             <h3>{inactiveEmployees}</h3>
           </div>
         </div>
-
       </div>
     </div>
   );
