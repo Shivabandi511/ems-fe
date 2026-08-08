@@ -1,8 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-
 import { useEmployee } from "../context/EmployeeContext";
-import { useEmployees } from "../hooks/useEmployees";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,46 +24,21 @@ const EmployeeEdit = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const {
-    employees: localEmployees,
-    updateEmployee,
-  } = useEmployee();
+  const { employees, updateEmployee } = useEmployee();
 
-  const {
-    data: apiEmployees = [],
-    isLoading,
-    isError,
-    error,
-  } = useEmployees();
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const formattedApiEmployees = apiEmployees.map((emp) => ({
-    id: emp.id,
-    name: emp.name,
-    email: emp.email,
-    department: emp.company.name,
-    designation: "Employee",
-    phone: emp.phone,
-    status: "Active" as const,
-    isApi: true,
-  }));
-
-  const allEmployees = [
-    ...formattedApiEmployees,
-    ...localEmployees,
-  ];
-
-  const employee = allEmployees.find(
+  const employee = employees.find(
     (emp) => emp.id === Number(id)
   );
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [designation, setDesignation] = useState("");
   const [department, setDepartment] = useState("");
+  const [designation, setDesignation] = useState("");
   const [phone, setPhone] = useState("");
-  const [status, setStatus] = useState<
-    "Active" | "Inactive"
-  >("Active");
+  const [status, setStatus] =
+    useState<"Active" | "Inactive">("Active");
 
   const [loading, setLoading] = useState(false);
 
@@ -75,70 +48,30 @@ const EmployeeEdit = () => {
   const [errors, setErrors] = useState({
     name: "",
     email: "",
-    designation: "",
     department: "",
+    designation: "",
     phone: "",
   });
 
   useEffect(() => {
+    inputRef.current?.focus();
+
     if (employee) {
       setName(employee.name);
       setEmail(employee.email);
-      setDesignation(employee.designation);
       setDepartment(employee.department);
+      setDesignation(employee.designation);
       setPhone(employee.phone);
       setStatus(employee.status);
     }
   }, [employee]);
 
-  if (isLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <h2 className="text-2xl font-semibold">
-          Loading Employee...
-        </h2>
-      </div>
-    );
-  }
-
-  if (isError) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <h2 className="text-xl text-red-600">
-          {(error as Error).message}
-        </h2>
-      </div>
-    );
-  }
-
-  if (!employee) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Card className="w-full max-w-md">
-          <CardContent className="p-8 text-center">
-            <h2 className="mb-5 text-2xl font-bold">
-              Employee Not Found
-            </h2>
-
-            <Button
-              onClick={() =>
-                navigate("/employees")
-              }
-            >
-              Back
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-
   const validate = () => {
     const newErrors = {
       name: "",
       email: "",
-      designation: "",
       department: "",
+      designation: "",
       phone: "",
     };
 
@@ -146,43 +79,39 @@ const EmployeeEdit = () => {
 
     if (!name.trim()) {
       newErrors.name =
-        "Employee name is required";
+        "Employee Name is required.";
+      valid = false;
+    } else if (name.length < 3) {
+      newErrors.name =
+        "Minimum 3 characters required.";
       valid = false;
     }
 
     if (!email.trim()) {
-      newErrors.email =
-        "Email is required";
+      newErrors.email = "Email is required.";
       valid = false;
     } else if (
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
     ) {
-      newErrors.email =
-        "Enter a valid email address";
-      valid = false;
-    }
-
-    if (!designation.trim()) {
-      newErrors.designation =
-        "Designation is required";
+      newErrors.email = "Invalid email.";
       valid = false;
     }
 
     if (!department) {
       newErrors.department =
-        "Select department";
+        "Department is required.";
       valid = false;
     }
 
-    if (!phone.trim()) {
-      newErrors.phone =
-        "Phone number is required";
+    if (!designation.trim()) {
+      newErrors.designation =
+        "Designation is required.";
       valid = false;
-    } else if (
-      !/^[6-9]\d{9}$/.test(phone)
-    ) {
+    }
+
+    if (!/^[6-9]\d{9}$/.test(phone)) {
       newErrors.phone =
-        "Phone must start with 6-9 and contain exactly 10 digits";
+        "Phone must start with 6-9 and contain exactly 10 digits.";
       valid = false;
     }
 
@@ -190,45 +119,66 @@ const EmployeeEdit = () => {
 
     return valid;
   };
+    const handleUpdate = () => {
+    if (!employee) return;
 
-  const handleUpdate = () => {
     if (!validate()) return;
 
     setLoading(true);
-    setSuccessMessage("");
 
-    setTimeout(() => {
+    try {
       updateEmployee({
         ...employee,
-        name,
-        email,
-        designation,
+        name: name.trim(),
+        email: email.trim(),
         department,
+        designation: designation.trim(),
         phone,
         status,
       });
 
-      setSuccessMessage(
-        "Employee updated successfully."
-      );
-
-      setLoading(false);
+      setSuccessMessage("Employee updated successfully.");
 
       setTimeout(() => {
         navigate("/employees");
       }, 1000);
-    }, 800);
+    } catch (error) {
+      console.error(error);
+      alert("Failed to update employee.");
+    } finally {
+      setLoading(false);
+    }
   };
+
+  if (!employee) {
     return (
-    <div className="min-h-screen bg-gray-100 px-4 py-8 sm:px-6 lg:px-10">
-      <Card className="mx-auto max-w-6xl rounded-2xl shadow-xl">
+      <div className="flex h-screen items-center justify-center">
+        <h2 className="text-2xl font-bold text-red-600">
+          Employee Not Found
+        </h2>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-100 px-4 py-8">
+
+      <Card className="mx-auto max-w-5xl rounded-2xl shadow-xl">
+
         <CardHeader className="border-b">
-          <CardTitle className="text-3xl font-bold text-gray-800">
+
+          <CardTitle className="text-3xl font-bold">
             Edit Employee
           </CardTitle>
+
+          <p className="mt-2 text-gray-500">
+            Update employee information.
+          </p>
+
         </CardHeader>
 
-        <CardContent className="pt-8">
+        <CardContent className="p-8">
+
           {successMessage && (
             <div className="mb-6 rounded-lg border border-green-300 bg-green-100 p-4 text-green-700">
               {successMessage}
@@ -236,13 +186,17 @@ const EmployeeEdit = () => {
           )}
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {/* Employee Name */}
+
+                      {/* Employee Name */}
+
             <div>
-              <Label className="mb-2 block font-semibold">
+              <Label htmlFor="name" className="mb-2 block font-medium">
                 Employee Name <span className="text-red-500">*</span>
               </Label>
 
               <Input
+                id="name"
+                ref={inputRef}
                 value={name}
                 placeholder="Enter Employee Name"
                 onChange={(e) => setName(e.target.value)}
@@ -256,12 +210,14 @@ const EmployeeEdit = () => {
             </div>
 
             {/* Email */}
+
             <div>
-              <Label className="mb-2 block font-semibold">
+              <Label htmlFor="email" className="mb-2 block font-medium">
                 Email <span className="text-red-500">*</span>
               </Label>
 
               <Input
+                id="email"
                 type="email"
                 value={email}
                 placeholder="Enter Email"
@@ -275,28 +231,10 @@ const EmployeeEdit = () => {
               )}
             </div>
 
-            {/* Designation */}
-            <div>
-              <Label className="mb-2 block font-semibold">
-                Designation <span className="text-red-500">*</span>
-              </Label>
-
-              <Input
-                value={designation}
-                placeholder="Enter Designation"
-                onChange={(e) => setDesignation(e.target.value)}
-              />
-
-              {errors.designation && (
-                <p className="mt-1 text-sm text-red-500">
-                  {errors.designation}
-                </p>
-              )}
-            </div>
-
             {/* Department */}
+
             <div>
-              <Label className="mb-2 block font-semibold">
+              <Label className="mb-2 block font-medium">
                 Department <span className="text-red-500">*</span>
               </Label>
 
@@ -304,7 +242,7 @@ const EmployeeEdit = () => {
                 value={department}
                 onValueChange={setDepartment}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger>
                   <SelectValue placeholder="Select Department" />
                 </SelectTrigger>
 
@@ -314,12 +252,8 @@ const EmployeeEdit = () => {
                   <SelectItem value="Finance">Finance</SelectItem>
                   <SelectItem value="Marketing">Marketing</SelectItem>
                   <SelectItem value="Sales">Sales</SelectItem>
-                  <SelectItem value="Operations">
-                    Operations
-                  </SelectItem>
-                  <SelectItem value="Support">
-                    Support
-                  </SelectItem>
+                  <SelectItem value="Operations">Operations</SelectItem>
+                  <SelectItem value="Support">Support</SelectItem>
                 </SelectContent>
               </Select>
 
@@ -330,17 +264,45 @@ const EmployeeEdit = () => {
               )}
             </div>
 
-            {/* Phone */}
+            {/* Designation */}
+
             <div>
-              <Label className="mb-2 block font-semibold">
-                Phone Number <span className="text-red-500">*</span>
+              <Label
+                htmlFor="designation"
+                className="mb-2 block font-medium"
+              >
+                Designation <span className="text-red-500">*</span>
               </Label>
 
               <Input
+                id="designation"
+                value={designation}
+                placeholder="Enter Designation"
+                onChange={(e) =>
+                  setDesignation(e.target.value)
+                }
+              />
+
+              {errors.designation && (
+                <p className="mt-1 text-sm text-red-500">
+                  {errors.designation}
+                </p>
+              )}
+            </div>
+
+            {/* Phone */}
+
+            <div>
+              <Label htmlFor="phone" className="mb-2 block font-medium">
+                Mobile Number <span className="text-red-500">*</span>
+              </Label>
+
+              <Input
+                id="phone"
                 type="tel"
                 maxLength={10}
                 value={phone}
-                placeholder="Enter Phone Number"
+                placeholder="9876543210"
                 onChange={(e) =>
                   setPhone(
                     e.target.value.replace(/\D/g, "")
@@ -356,20 +318,19 @@ const EmployeeEdit = () => {
             </div>
 
             {/* Status */}
+
             <div>
-              <Label className="mb-2 block font-semibold">
+              <Label className="mb-2 block font-medium">
                 Status
               </Label>
 
               <Select
                 value={status}
                 onValueChange={(value) =>
-                  setStatus(
-                    value as "Active" | "Inactive"
-                  )
+                  setStatus(value as "Active" | "Inactive")
                 }
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
 
@@ -384,27 +345,37 @@ const EmployeeEdit = () => {
                 </SelectContent>
               </Select>
             </div>
+
           </div>
-                    <div className="mt-10 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:justify-end">
+                    {/* Buttons */}
+
+          <div className="mt-10 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:justify-end">
+
             <Button
+              type="button"
               variant="outline"
+              className="w-full sm:w-auto"
               onClick={() => navigate("/employees")}
               disabled={loading}
-              className="w-full sm:w-auto"
             >
               Cancel
             </Button>
 
             <Button
+              type="button"
+              className="w-full bg-blue-600 hover:bg-blue-700 sm:w-auto"
               onClick={handleUpdate}
               disabled={loading}
-              className="w-full bg-black text-white hover:bg-gray-800 sm:w-auto"
             >
-              {loading ? "Updating..." : "Update Employee"}
+              {loading ? "Updating Employee..." : "Update Employee"}
             </Button>
+
           </div>
+
         </CardContent>
+
       </Card>
+
     </div>
   );
 };

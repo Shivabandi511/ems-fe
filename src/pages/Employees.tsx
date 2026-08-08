@@ -101,7 +101,7 @@ const Employees = () => {
 
                 <td>{emp.phone}</td>
 
-                <td>{emp.status}</td>
+                <td>{emp.status}</td> 
 
                 <td className="action-buttons">
                   <button

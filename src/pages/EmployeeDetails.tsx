@@ -11,8 +11,8 @@ import {
   Hash,
 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "../components/ui/button";
+import { Card, CardContent } from "../components/ui/card";
 
 import { useEmployee } from "../context/EmployeeContext";
 import { useEmployees } from "../hooks/useEmployees";

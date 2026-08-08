@@ -5,7 +5,12 @@ import { useEmployee } from "../context/EmployeeContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 import {
   Select,
@@ -23,8 +28,8 @@ const EmployeeForm = () => {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [designation, setDesignation] = useState("");
   const [department, setDepartment] = useState("");
+  const [designation, setDesignation] = useState("");
   const [phone, setPhone] = useState("");
   const [status, setStatus] = useState<"Active" | "Inactive">("Active");
 
@@ -34,8 +39,8 @@ const EmployeeForm = () => {
   const [errors, setErrors] = useState({
     name: "",
     email: "",
-    designation: "",
     department: "",
+    designation: "",
     phone: "",
   });
 
@@ -43,120 +48,134 @@ const EmployeeForm = () => {
     inputRef.current?.focus();
   }, []);
 
-  const resetForm = () => {
-    setName("");
-    setEmail("");
-    setDesignation("");
-    setDepartment("");
-    setPhone("");
-    setStatus("Active");
-
-    setErrors({
-      name: "",
-      email: "",
-      designation: "",
-      department: "",
-      phone: "",
-    });
-  };
-
-  const validateForm = () => {
+  const validate = () => {
     const newErrors = {
       name: "",
       email: "",
-      designation: "",
       department: "",
+      designation: "",
       phone: "",
     };
 
-    let isValid = true;
+    let valid = true;
 
     if (!name.trim()) {
-      newErrors.name = "Employee name is required.";
-      isValid = false;
+      newErrors.name = "Employee Name is required.";
+      valid = false;
+    } else if (name.trim().length < 3) {
+      newErrors.name =
+        "Employee Name must contain at least 3 characters.";
+      valid = false;
     }
 
     if (!email.trim()) {
       newErrors.email = "Email is required.";
-      isValid = false;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      newErrors.email = "Enter a valid email address.";
-      isValid = false;
+      valid = false;
+    } else if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ) {
+      newErrors.email = "Enter a valid email.";
+      valid = false;
+    }
+
+    if (!department) {
+      newErrors.department = "Select Department.";
+      valid = false;
     }
 
     if (!designation.trim()) {
       newErrors.designation = "Designation is required.";
-      isValid = false;
+      valid = false;
     }
 
-    if (!department) {
-      newErrors.department = "Please select a department.";
-      isValid = false;
-    }
-
-    if (!phone.trim()) {
-      newErrors.phone = "Phone number is required.";
-      isValid = false;
-    } else if (!/^[6-9]\d{9}$/.test(phone)) {
+    if (!/^[6-9]\d{9}$/.test(phone)) {
       newErrors.phone =
-        "Phone number must start with 6–9 and contain exactly 10 digits.";
-      isValid = false;
+        "Phone must start with 6-9 and contain exactly 10 digits.";
+      valid = false;
     }
 
     setErrors(newErrors);
 
-    return isValid;
+    return valid;
   };
-
-  const handleSave = () => {
-    if (!validateForm()) return;
+    const handleSave = () => {
+    if (!validate()) return;
 
     setLoading(true);
-    setSuccessMessage("");
 
-    setTimeout(() => {
-      addEmployee({
+    try {
+      const newEmployee = {
         id: Date.now(),
-        name,
-        email,
-        designation,
+        name: name.trim(),
+        email: email.trim(),
         department,
+        designation: designation.trim(),
         phone,
         status,
-      });
+      };
+
+      addEmployee(newEmployee);
 
       setSuccessMessage("Employee added successfully.");
 
-      resetForm();
+      // Clear Form
+      setName("");
+      setEmail("");
+      setDepartment("");
+      setDesignation("");
+      setPhone("");
+      setStatus("Active");
 
-      setLoading(false);
+      setErrors({
+        name: "",
+        email: "",
+        department: "",
+        designation: "",
+        phone: "",
+      });
 
       setTimeout(() => {
         navigate("/employees");
       }, 1000);
-    }, 800);
+
+    } catch (error) {
+      console.error(error);
+      alert("Unable to save employee.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 px-4 py-8 sm:px-6 lg:px-10">
-      <Card className="mx-auto max-w-6xl rounded-2xl shadow-xl">
+    <div className="min-h-screen bg-slate-100 py-8 px-4">
+
+      <Card className="mx-auto max-w-5xl rounded-2xl shadow-xl">
+
         <CardHeader className="border-b">
-          <CardTitle className="text-3xl font-bold text-gray-800">
-            Add New Employee
+
+          <CardTitle className="text-3xl font-bold">
+            Add Employee
           </CardTitle>
+
+          <p className="mt-2 text-gray-500">
+            Enter employee information below.
+          </p>
+
         </CardHeader>
 
-        <CardContent className="pt-8">
-          {successMessage && (
-            <div className="mb-6 rounded-lg border border-green-300 bg-green-100 p-4 text-green-700">
+        <CardContent className="p-8">
+                  {successMessage && (
+            <div className="mb-6 rounded-lg border border-green-200 bg-green-50 p-4 text-green-700">
               {successMessage}
             </div>
           )}
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {/* Name */}
+
+            {/* Employee Name */}
+
             <div>
-              <Label htmlFor="name" className="mb-2 block font-semibold">
+              <Label htmlFor="name" className="mb-2 block font-medium">
                 Employee Name <span className="text-red-500">*</span>
               </Label>
 
@@ -166,17 +185,19 @@ const EmployeeForm = () => {
                 placeholder="Enter Employee Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="h-11"
               />
 
               {errors.name && (
-                <p className="mt-1 text-sm text-red-500">{errors.name}</p>
+                <p className="mt-1 text-sm text-red-500">
+                  {errors.name}
+                </p>
               )}
             </div>
 
             {/* Email */}
+
             <div>
-              <Label htmlFor="email" className="mb-2 block font-semibold">
+              <Label htmlFor="email" className="mb-2 block font-medium">
                 Email <span className="text-red-500">*</span>
               </Label>
 
@@ -186,43 +207,27 @@ const EmployeeForm = () => {
                 placeholder="Enter Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-11"
               />
 
               {errors.email && (
-                <p className="mt-1 text-sm text-red-500">{errors.email}</p>
-              )}
-            </div>
-
-            {/* Designation */}
-            <div>
-              <Label htmlFor="designation" className="mb-2 block font-semibold">
-                Designation <span className="text-red-500">*</span>
-              </Label>
-
-              <Input
-                id="designation"
-                placeholder="Enter Designation"
-                value={designation}
-                onChange={(e) => setDesignation(e.target.value)}
-                className="h-11"
-              />
-
-              {errors.designation && (
                 <p className="mt-1 text-sm text-red-500">
-                  {errors.designation}
+                  {errors.email}
                 </p>
               )}
             </div>
 
             {/* Department */}
+
             <div>
-              <Label className="mb-2 block font-semibold">
+              <Label className="mb-2 block font-medium">
                 Department <span className="text-red-500">*</span>
               </Label>
 
-              <Select value={department} onValueChange={setDepartment}>
-                <SelectTrigger className="h-11 w-full">
+              <Select
+                value={department}
+                onValueChange={setDepartment}
+              >
+                <SelectTrigger>
                   <SelectValue placeholder="Select Department" />
                 </SelectTrigger>
 
@@ -244,32 +249,60 @@ const EmployeeForm = () => {
               )}
             </div>
 
-            {/* Phone */}
+            {/* Designation */}
+
             <div>
-              <Label htmlFor="phone" className="mb-2 block font-semibold">
-                Phone Number <span className="text-red-500">*</span>
+              <Label htmlFor="designation" className="mb-2 block font-medium">
+                Designation <span className="text-red-500">*</span>
+              </Label>
+
+              <Input
+                id="designation"
+                placeholder="Enter Designation"
+                value={designation}
+                onChange={(e) => setDesignation(e.target.value)}
+              />
+
+              {errors.designation && (
+                <p className="mt-1 text-sm text-red-500">
+                  {errors.designation}
+                </p>
+              )}
+            </div>
+
+            {/* Phone */}
+
+            <div>
+              <Label htmlFor="phone" className="mb-2 block font-medium">
+                Mobile Number <span className="text-red-500">*</span>
               </Label>
 
               <Input
                 id="phone"
                 type="tel"
                 maxLength={10}
-                placeholder="Enter Phone Number"
+                placeholder="9876543210"
                 value={phone}
                 onChange={(e) =>
-                  setPhone(e.target.value.replace(/\D/g, ""))
+                  setPhone(
+                    e.target.value.replace(/\D/g, "")
+                  )
                 }
-                className="h-11"
               />
 
               {errors.phone && (
-                <p className="mt-1 text-sm text-red-500">{errors.phone}</p>
+                <p className="mt-1 text-sm text-red-500">
+                  {errors.phone}
+                </p>
               )}
             </div>
 
             {/* Status */}
+
             <div>
-              <Label className="mb-2 block font-semibold">Status</Label>
+              <Label className="mb-2 block font-medium">
+                Status
+              </Label>
 
               <Select
                 value={status}
@@ -277,38 +310,52 @@ const EmployeeForm = () => {
                   setStatus(value as "Active" | "Inactive")
                 }
               >
-                <SelectTrigger className="h-11 w-full">
+                <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
 
                 <SelectContent>
-                  <SelectItem value="Active">Active</SelectItem>
-                  <SelectItem value="Inactive">Inactive</SelectItem>
+                  <SelectItem value="Active">
+                    Active
+                  </SelectItem>
+
+                  <SelectItem value="Inactive">
+                    Inactive
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
+
           </div>
+                    {/* Buttons */}
 
           <div className="mt-10 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:justify-end">
+
             <Button
+              type="button"
               variant="outline"
+              className="w-full sm:w-auto"
               onClick={() => navigate("/employees")}
               disabled={loading}
-              className="w-full sm:w-auto"
             >
               Cancel
             </Button>
 
             <Button
+              type="button"
+              className="w-full bg-blue-600 hover:bg-blue-700 sm:w-auto"
               onClick={handleSave}
               disabled={loading}
-              className="w-full bg-black text-white hover:bg-gray-800 sm:w-auto"
             >
-              {loading ? "Saving..." : "Save Employee"}
+              {loading ? "Saving Employee..." : "Save Employee"}
             </Button>
+
           </div>
+
         </CardContent>
+
       </Card>
+
     </div>
   );
 };
